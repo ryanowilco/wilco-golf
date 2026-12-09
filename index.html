@@ -16,7 +16,7 @@ header p{margin:2px 0 0;font-size:12px;color:#ccc}
 #live{margin-left:auto;font-size:12px;white-space:nowrap;display:flex;align-items:center;gap:6px}
 #live i{width:10px;height:10px;border-radius:50%;background:#999;display:inline-block}
 #live.on i{background:#3ecf6a}#live.off i{background:#e04545}
-main{max-width:760px;margin:0 auto;padding:12px}
+main{max-width:560px;margin:0 auto;padding:12px}
 h2{font-size:15px;margin:18px 0 8px;text-transform:none;color:var(--red)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:12px}
 button{font:inherit;cursor:pointer;border-radius:8px;border:2px solid #000;background:#fff;color:#000;min-height:44px;padding:8px 12px}
@@ -57,14 +57,53 @@ tr.me td{background:#fbe9e9;font-weight:bold}
 .note{font-size:13px;color:var(--muted)}
 .rules li{margin-bottom:4px}
 .hide{display:none}
+button.hdr{min-height:36px;padding:4px 10px;background:#000;color:#fff;border:1.5px solid #fff;font-size:14px;flex:none}
+.chal{border:2px solid var(--red)}
+.who button.sel{background:#000;color:#fff}
+.ch{padding:8px 0;border-bottom:1px solid var(--line)}.ch:last-child{border-bottom:0}
+.ch .t{font-weight:bold}.ch .t small{color:var(--muted);font-weight:normal}
+.ch .w{font-size:17px;margin:2px 0}.ch .w b{color:var(--red)}
+.ch .o{font-size:13px;color:var(--muted)}
+.grid th.ct{box-shadow:inset 0 -4px 0 #ff6b6b}
+.grid tr.yds td{font-size:10px;color:var(--muted);background:#eee;padding:0 0 3px}
+.lhead,.lrow{display:grid;grid-template-columns:40px minmax(0,1fr) 44px 50px 58px;align-items:center;gap:4px;text-align:center}
+.lhead{font-size:12px;color:var(--muted);font-weight:bold;padding:0 6px 6px;border-bottom:2px solid #000}
+.lrow{padding:9px 6px;border-bottom:1px solid var(--line);background:#fff;position:relative;font-size:15px}
+.lrow .tm{text-align:left}.lrow .tm b{display:block;font-size:16px}.lrow .tm small{color:var(--muted);font-size:12px}
+.lrow .pos{font-weight:bold;color:var(--red);font-size:20px}.lrow .tp{font-size:20px;font-weight:bold}
+.lrow.lead{background:#000;color:#fff}.lrow.lead .tm small{color:#bbb}.lrow.lead .pos,.lrow.lead .under{color:#ff6b6b}
+.lrow.me{box-shadow:inset 5px 0 0 var(--red)}
+.lrow.up{animation:up 1.6s ease-out}
+@keyframes up{0%{background:#ffd84d;color:#000}100%{}}
+#banner{position:fixed;left:50%;top:72px;transform:translate(-50%,-150%);z-index:9;background:var(--red);color:#fff;font-weight:bold;font-size:17px;padding:12px 18px;border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.35);opacity:0;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .45s;max-width:92vw;text-align:center}
+#banner.show{transform:translate(-50%,0);opacity:1}
+.grid{margin-bottom:14px;table-layout:fixed}
+.grid th,.grid td{padding:5px 1px;font-size:14px}
+.grid th.l,.grid td.l{width:24%;text-align:left;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.grid thead th{background:#000;color:#fff}.grid thead th.sub{background:var(--red)}
+.grid tr.par td{background:#eee;color:var(--muted);font-size:12px}
+.grid td.sub{background:#f3f3f3;font-weight:bold}
+.sym{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;line-height:1}
+.sym.birdie{border:1.5px solid var(--red);border-radius:50%;color:var(--red);font-weight:bold}
+.sym.eagle{border:4px double var(--red);border-radius:50%;color:var(--red);font-weight:bold;width:27px;height:27px}
+.sym.bogey{border:1.5px solid #000}
+.sym.dbl{border:4px double #000;width:27px;height:27px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted)}
+.legend>span{display:flex;align-items:center;gap:5px}
+@media (prefers-reduced-motion:reduce){.lrow.up{animation:none}#banner{transition:none}}
+#msg{margin:10px 0 0;min-height:24px;font-weight:bold;text-align:center}
+#msg.ok{color:var(--ok)}#msg.err{color:var(--red)}
+.step output{display:block}
 </style>
 </head>
 <body>
 <header>
  <img src="data:image/png;base64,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" alt="Wilco Electrical seal">
- <div><h1>Wilco Christmas Golf</h1><p>The Florida Club, Stuart · Fri Dec 11 · 2-man best ball</p></div>
+ <div><h1>Wilco Christmas Golf</h1><p>The Florida Club · Fri Dec 11 · Scramble</p></div>
  <div id="live"><i></i><span>Connecting</span></div>
+ <button id="homeBtn" class="hdr hide" data-act="switch">Home</button>
 </header>
+<div id="banner" role="status" aria-live="polite"></div>
 <main>
  <section id="vPick">
   <h2>Who are you?</h2>
@@ -80,12 +119,16 @@ tr.me td{background:#fbe9e9;font-weight:bold}
    <label for="nmA">Player A</label><input id="nmA" maxlength="24" autocomplete="off">
    <label for="nmB">Player B</label><input id="nmB" maxlength="24" autocomplete="off">
    <div class="row"><button data-act="back">Back</button><button class="pri" data-act="saveNames">Start scoring</button></div>
+   <p class="note" id="nmMsg" style="color:var(--red);font-weight:bold"></p>
   </div>
  </section>
 
  <section id="vCard" class="hide">
   <h2>Leaderboard</h2>
   <div class="card"><div id="board"></div></div>
+
+  <h2>Hole by hole</h2>
+  <div class="card"><div id="grid"></div></div>
 
   <div id="entry">
    <h2 id="myTitle">Your card</h2>
@@ -94,39 +137,44 @@ tr.me td{background:#fbe9e9;font-weight:bold}
     <div class="hole"><b id="hNum">Hole 1</b><span id="hPar">Par 4</span></div>
     <div class="step"><button data-act="minus" aria-label="One stroke less">−</button><output id="hScore">4</output><button data-act="plus" aria-label="One stroke more">+</button></div>
     <div class="note" style="text-align:center" id="hRel"></div>
-    <p style="margin:10px 0 4px;font-weight:bold;font-size:14px">Whose ball counted?</p>
-    <div class="who"><button data-act="ball" data-v="a" id="bA">A</button><button data-act="ball" data-v="b" id="bB">B</button></div>
     <div class="row"><button data-act="clear">Clear hole</button><button class="pri" data-act="save">Save hole</button></div>
-    <p class="note" id="msg"></p>
+    <p id="msg" role="status"></p>
    </div>
-   <div class="card"><b>Ball-use check</b> <span class="note">(each player's ball at least 2 times on each nine)</span><div id="rule" style="margin-top:6px"></div></div>
+   <div class="card chal hide" id="contest">
+    <b id="cTitle"></b>
+    <p class="note" id="cHelp"></p>
+    <div class="who" id="cWho"></div>
+    <label for="cDist" id="cLab">Distance</label>
+    <input id="cDist" type="number" inputmode="decimal" min="0" step="0.5" autocomplete="off">
+    <div class="row"><button data-act="cClear">Clear entry</button><button class="pri" data-act="cSave">Save entry</button></div>
+    <p class="note" id="cMsg" role="status"></p>
+   </div>
   </div>
 
-  <h2>Hole by hole</h2>
-  <div class="card scroll"><div id="grid"></div></div>
-
-  <div class="card"><b>Rules</b>
-   <ul class="rules note">
-    <li>Two-man best ball. Both players play their own ball; the team's score on each hole is the better of the two.</li>
-    <li>Each player's ball must be the one counted at least 2 times on the front nine and 2 times on the back nine.</li>
-    <li>Low score to par wins. Pars are from the course listing: check them against the printed card.</li>
-   </ul>
-   <div class="row"><button data-act="copy">Copy results</button><button data-act="switch">Change team</button></div>
-  </div>
+  <h2>Challenges</h2>
+  <div class="card"><div id="chal"></div></div>
  </section>
 </main>
 <script>
 {
-const TOPIC = "wilco-xmas-golf-6ed7129ed6ad2957";
+const TOPIC = "wilco-xmas-golf-376babdcc397e71d";
 const BASE = "https://ntfy.sh/" + TOPIC;
 const PARS = [4,4,3,5,4,3,4,5,4, 4,5,4,5,3,4,4,3,4];
+const YDS = [312,359,179,458,324,148,288,496,400, 311,513,417,471,132,350,330,152,415]; // white tees
+const CONTESTS = [
+  {id:"ctp6",  h:6,  name:"Closest to the pin", unit:"ft",  low:true},
+  {id:"ld8",   h:8,  name:"Long drive",         unit:"yds", low:false},
+  {id:"lp9",   h:9,  name:"Longest putt",       unit:"ft",  low:false},
+  {id:"ctp17", h:17, name:"Closest to the pin", unit:"ft",  low:true},
+  {id:"lp18",  h:18, name:"Longest putt",       unit:"ft",  low:false},
+];
 const TEE = ["7:30 group","7:30 group","2nd group","2nd group"];
 const LS = "wilcoGolf:" + TOPIC;
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const blank = i => ({t:i+1, n:"", a:"", b:"", s:Array(18).fill(null), u:Array(18).fill(""), v:0});
+const blank = i => ({t:i+1, n:"", a:"", b:"", s:Array(18).fill(null), x:{}, v:0});
 let teams = [0,1,2,3].map(blank);
-let me = null, watching = false, hole = 0, draft = null, ball = "", pending = false;
+let me = null, watching = false, hole = 0, draft = null, cPick = "", pending = false;
 
 // ---------- local memory ----------
 try { const m = JSON.parse(localStorage.getItem(LS) || "{}");
@@ -139,9 +187,11 @@ function clean(d){
   const t = Number(d.t); if (!(t >= 1 && t <= 4)) return null;
   const str = x => String(x == null ? "" : x).slice(0, 24).trim();
   const s = Array.isArray(d.s) ? d.s.slice(0,18).map(x => Number.isInteger(x) && x >= 1 && x <= 20 ? x : null) : [];
-  const u = Array.isArray(d.u) ? d.u.slice(0,18).map(x => x === "a" || x === "b" ? x : "") : [];
-  while (s.length < 18) s.push(null); while (u.length < 18) u.push("");
-  return {t, n:str(d.n), a:str(d.a), b:str(d.b), s, u, v:Number(d.v) || 0};
+  while (s.length < 18) s.push(null);
+  const x = {};
+  if (d.x && typeof d.x === "object") for (const c of CONTESTS) { const e = d.x[c.id];
+    if (e && (e.w === "a" || e.w === "b") && Number(e.d) > 0 && Number(e.d) < 1000) x[c.id] = {w:e.w, d:Math.round(Number(e.d) * 10) / 10}; }
+  return {t, n:str(d.n), a:str(d.a), b:str(d.b), s, x, v:Number(d.v) || 0};
 }
 const tname = T => T.n || ("Team " + T.t);
 const pname = (T, w) => (w === "a" ? T.a : T.b) || ("Player " + w.toUpperCase());
@@ -150,14 +200,7 @@ const pname = (T, w) => (w === "a" ? T.a : T.b) || ("Player " + w.toUpperCase())
 function calc(T){
   let thru = 0, tot = 0, par = 0;
   T.s.forEach((x, i) => { if (x != null) { thru++; tot += x; par += PARS[i]; } });
-  const nines = [0, 9].map(f => {
-    let a = 0, b = 0, left = 0;
-    for (let i = f; i < f + 9; i++) { if (T.u[i] === "a") a++; else if (T.u[i] === "b") b++; if (T.s[i] == null) left++; }
-    const need = Math.max(0, 2 - a) + Math.max(0, 2 - b);
-    return {a, b, left, need, st: need === 0 ? "ok" : need > left ? "bad" : "need"};
-  });
-  const st = nines.some(n => n.st === "bad") ? "bad" : nines.every(n => n.st === "ok") ? "ok" : "need";
-  return {thru, tot, toPar: thru ? tot - par : null, nines, st};
+  return {thru, tot, toPar: thru ? tot - par : null};
 }
 const fmtPar = x => x == null ? "–" : x === 0 ? "E" : x > 0 ? "+" + x : String(x);
 
@@ -192,7 +235,8 @@ async function publish(){
     const r = await fetch(BASE, {method:"POST", body: JSON.stringify(T)});
     if (!r.ok) throw new Error(r.status);
     pending = false; remember(); setLive(true);
-  } catch (e) { setLive(false, "No signal: will resend"); }
+    if (/saved|cleared/.test($("msg").textContent)) say($("msg").textContent.replace(/ \(.*\)$/, "") + " (sent to board)", "ok");
+  } catch (e) { setLive(false, "No signal: will resend"); if ($("msg").textContent) say("Saved on this phone. No signal: it will send automatically.", "err"); }
 }
 function setLive(on, text){
   const el = $("live");
@@ -204,53 +248,86 @@ setInterval(poll, 30000);
 window.addEventListener("online", () => { if (pending) publish(); connect(); });
 
 // ---------- views ----------
-function show(v){ for (const id of ["vPick","vNames","vCard"]) $(id).classList.toggle("hide", id !== v); window.scrollTo(0,0); }
+function show(v){ $("homeBtn").classList.toggle("hide", v === "vPick"); for (const id of ["vPick","vNames","vCard"]) $(id).classList.toggle("hide", id !== v); window.scrollTo(0,0); }
 
 function renderPick(){
-  $("teamBtns").innerHTML = teams.map((T, i) => {
+  const html = teams.map((T, i) => {
     const ppl = T.a || T.b ? esc(pname(T,"a")) + " &amp; " + esc(pname(T,"b")) : "Not checked in yet";
     return `<button data-act="pick" data-t="${i+1}"><b>${esc(tname(T))}</b><span>${ppl}</span><span>${TEE[i]}</span></button>`;
   }).join("");
+  if ($("teamBtns").innerHTML !== html) $("teamBtns").innerHTML = html;
 }
 
-function renderBoard(){
+let prevLeader = null, ready = false, prevPos = {};
+function rank(){
   const rows = teams.map(T => ({T, c: calc(T)}));
   rows.sort((x, y) => (x.c.toPar == null) - (y.c.toPar == null) || (x.c.toPar - y.c.toPar) || (y.c.thru - x.c.thru) || x.T.t - y.T.t);
-  const pos = r => r.c.toPar == null ? "" : (rows.filter(o => o.c.toPar != null && o.c.toPar < r.c.toPar).length + 1) +
-    (rows.filter(o => o !== r && o.c.toPar === r.c.toPar).length ? "T" : "");
-  const tag = {ok:'<span class="tag ok">OK</span>', need:'<span class="tag need">Open</span>', bad:'<span class="tag bad">Broken</span>'};
-  $("board").innerHTML = `<table><thead><tr><th>Pos</th><th class="l">Team</th><th>Thru</th><th>Score</th><th>To par</th><th>Ball rule</th></tr></thead><tbody>` +
-    rows.map(r => `<tr class="${r.T.t === me ? "me" : ""}"><td class="pos">${pos(r)}</td><td class="l">${esc(tname(r.T))}<div class="note">${esc(pname(r.T,"a"))} / ${esc(pname(r.T,"b"))}</div></td>
-      <td>${r.c.thru || "–"}</td><td>${r.c.thru ? r.c.tot : "–"}</td><td class="${r.c.toPar < 0 ? "under" : ""}" style="font-size:18px;font-weight:bold">${fmtPar(r.c.toPar)}</td><td>${r.c.thru ? tag[r.c.st] : "–"}</td></tr>`).join("") +
-    `</tbody></table>`;
+  rows.forEach(r => { r.p = r.c.toPar == null ? 0 : rows.filter(o => o.c.toPar != null && o.c.toPar < r.c.toPar).length + 1;
+    r.tie = r.p && rows.some(o => o !== r && o.c.toPar === r.c.toPar); });
+  return rows;
 }
-
+function renderBoard(){
+  const box = $("board"), rows = rank();
+  const before = {}; box.querySelectorAll(".lrow").forEach(el => before[el.dataset.t] = el.getBoundingClientRect().top);
+  if (!box.querySelector(".lhead")) box.innerHTML = '<div class="lhead"><span>Pos</span><span>Team</span><span>Thru</span><span>Score</span><span>To par</span></div>';
+  rows.forEach(r => {
+    let el = box.querySelector(`.lrow[data-t="${r.T.t}"]`);
+    if (!el) { el = document.createElement("div"); el.className = "lrow"; el.dataset.t = r.T.t; }
+    el.classList.toggle("me", r.T.t === me); el.classList.toggle("lead", r.p === 1);
+    el.innerHTML = `<span class="pos">${r.p ? (r.tie ? "T" : "") + r.p : ""}</span><span class="tm"><b>${esc(tname(r.T))}</b><small>${esc(pname(r.T,"a"))} / ${esc(pname(r.T,"b"))}</small></span>
+      <span>${r.c.thru || "–"}</span><span>${r.c.thru ? r.c.tot : "–"}</span><span class="tp ${r.c.toPar < 0 ? "under" : ""}">${fmtPar(r.c.toPar)}</span>`;
+    box.appendChild(el);
+    const old = prevPos[r.T.t];
+    if (ready && old && r.p && r.p < old) { el.classList.remove("up"); void el.offsetWidth; el.classList.add("up"); }
+    prevPos[r.T.t] = r.p || 99;
+  });
+  // slide rows from their old spot to the new one
+  box.querySelectorAll(".lrow").forEach(el => {
+    const was = before[el.dataset.t]; if (was == null) return;
+    const dy = was - el.getBoundingClientRect().top; if (!dy) return;
+    el.animate([{transform: `translateY(${dy}px)`}, {transform: "none"}], {duration: 650, easing: "cubic-bezier(.2,.8,.2,1)"});
+  });
+  const top = rows[0];
+  const leader = top && top.p === 1 && !top.tie ? top.T.t : null;
+  if (ready && leader && leader !== prevLeader) banner(`${tname(top.T)} takes the lead at ${fmtPar(top.c.toPar)}`);
+  if (leader || !top || !top.p) prevLeader = leader;
+}
+function banner(t){
+  const b = $("banner"); b.textContent = t; b.classList.remove("show"); void b.offsetWidth; b.classList.add("show");
+  clearTimeout(banner.tm); banner.tm = setTimeout(() => b.classList.remove("show"), 4500);
+}
+function sym(x, par){
+  if (x == null) return "";
+  const d = x - par, cls = d <= -2 ? "eagle" : d === -1 ? "birdie" : d === 1 ? "bogey" : d >= 2 ? "dbl" : "par";
+  return `<span class="sym ${cls}">${x}</span>`;
+}
 function renderGrid(){
   const sum = (a, f) => a.slice(f, f + 9).reduce((s, x) => s + (x || 0), 0);
   const any = (a, f) => a.slice(f, f + 9).some(x => x != null);
-  let h = `<table class="grid"><thead><tr><th class="l">Hole</th>`;
-  for (let i = 0; i < 18; i++) { h += `<th>${i+1}</th>`; if (i === 8) h += `<th class="sub">Out</th>`; }
-  h += `<th class="sub">In</th><th class="sub">Tot</th></tr><tr><th class="l">Par</th>`;
-  for (let i = 0; i < 18; i++) { h += `<th>${PARS[i]}</th>`; if (i === 8) h += `<th class="sub">${sum(PARS,0)}</th>`; }
-  h += `<th class="sub">${sum(PARS,9)}</th><th class="sub">${sum(PARS,0)+sum(PARS,9)}</th></tr></thead><tbody>`;
-  for (const T of teams) {
-    h += `<tr class="${T.t === me ? "me" : ""}"><td class="l">${esc(tname(T))}</td>`;
-    for (let i = 0; i < 18; i++) {
-      const x = T.s[i];
-      h += `<td class="${x != null && x < PARS[i] ? "under" : ""}">${x == null ? "" : x}</td>`;
-      if (i === 8) h += `<td class="sub">${any(T.s,0) ? sum(T.s,0) : ""}</td>`;
+  const order = rank().map(r => r.T);
+  const nine = f => {
+    let h = `<table class="grid"><thead><tr><th class="l">${f ? "Back 9" : "Front 9"}</th>`;
+    for (let i = f; i < f + 9; i++) h += `<th class="${CONTESTS.some(c => c.h === i + 1) ? "ct" : ""}">${i+1}</th>`;
+    h += `<th class="sub">${f ? "In" : "Out"}</th>${f ? '<th class="sub">Tot</th>' : ""}</tr><tr class="par"><td class="l">Par</td>`;
+    for (let i = f; i < f + 9; i++) h += `<td>${PARS[i]}</td>`;
+    h += `<td class="sub">${sum(PARS,f)}</td>${f ? `<td class="sub">${sum(PARS,0)+sum(PARS,9)}</td>` : ""}</tr><tr class="yds"><td class="l">White yds</td>`;
+    for (let i = f; i < f + 9; i++) h += `<td>${YDS[i]}</td>`;
+    h += `<td class="sub"></td>${f ? '<td class="sub"></td>' : ""}</tr></thead><tbody>`;
+    for (const T of order) {
+      h += `<tr class="${T.t === me ? "me" : ""}"><td class="l">${esc(tname(T))}</td>`;
+      for (let i = f; i < f + 9; i++) h += `<td>${sym(T.s[i], PARS[i])}</td>`;
+      h += `<td class="sub">${any(T.s,f) ? sum(T.s,f) : ""}</td>`;
+      if (f) h += `<td class="sub">${any(T.s,0) || any(T.s,9) ? sum(T.s,0) + sum(T.s,9) : ""}</td>`;
+      h += "</tr>";
     }
-    const ti = any(T.s,0) || any(T.s,9);
-    h += `<td class="sub">${any(T.s,9) ? sum(T.s,9) : ""}</td><td class="sub">${ti ? sum(T.s,0) + sum(T.s,9) : ""}</td></tr>`;
-  }
-  $("grid").innerHTML = h + "</tbody></table>";
+    return h + "</tbody></table>";
+  };
+  $("grid").innerHTML = nine(0) + nine(9) +
+    `<div class="legend"><span><span class="sym eagle">3</span> Eagle or better</span><span><span class="sym birdie">3</span> Birdie</span><span><span class="sym bogey">5</span> Bogey</span><span><span class="sym dbl">6</span> Double bogey (max)</span><span>Red-underlined hole = challenge</span></div>`;
 }
-
 function loadHole(i){
-  hole = i; const T = teams[me - 1];
+  hole = i; cPick = ""; $("cDist").value = ""; $("cMsg").textContent = ""; const T = teams[me - 1];
   draft = T.s[i] != null ? T.s[i] : PARS[i];
-  ball = T.u[i] || "";
-  $("msg").textContent = "";
   renderEntry();
 }
 function renderEntry(){
@@ -259,23 +336,42 @@ function renderEntry(){
   $("myTitle").textContent = "Your card: " + tname(T);
   $("chips").innerHTML = PARS.map((p, i) => `<button data-act="go" data-h="${i}" class="${T.s[i] != null ? "done" : ""} ${i === hole ? "cur" : ""}" aria-label="Hole ${i+1}">${i+1}</button>`).join("");
   $("hNum").textContent = "Hole " + (hole + 1);
-  $("hPar").textContent = "Par " + PARS[hole] + (T.s[hole] != null ? " · saved " + T.s[hole] : "");
+  $("hPar").textContent = "Par " + PARS[hole] + " · " + YDS[hole] + " yds" + (T.s[hole] != null ? " · saved " + T.s[hole] : "");
   $("hScore").textContent = draft;
   const rel = draft - PARS[hole];
-  $("hRel").textContent = ({"-3":"Albatross","-2":"Eagle","-1":"Birdie","0":"Par","1":"Bogey","2":"Double bogey"})[rel] || (rel > 0 ? "+" + rel : String(rel));
-  $("bA").textContent = pname(T, "a"); $("bB").textContent = pname(T, "b");
-  $("bA").classList.toggle("sel", ball === "a"); $("bB").classList.toggle("sel", ball === "b");
-  const c = calc(T);
-  $("rule").innerHTML = c.nines.map((n, k) => {
-    const lab = k ? "Back nine" : "Front nine";
-    const t = n.st === "ok" ? '<span class="tag ok">OK</span>' : n.st === "bad" ? '<span class="tag bad">Can\'t be met</span>' :
-      `<span class="tag need">Still owed: ${[["a",n.a],["b",n.b]].filter(x => x[1] < 2).map(x => esc(pname(T,x[0])) + " " + (2 - x[1])).join(", ")}</span>`;
-    return `<div style="margin:4px 0">${lab}: ${esc(pname(T,"a"))} ${n.a}, ${esc(pname(T,"b"))} ${n.b} · ${n.left} holes left ${t}</div>`;
+  renderContest(T);
+  $("hRel").textContent = ({"-3":"Albatross","-2":"Eagle","-1":"Birdie","0":"Par","1":"Bogey","2":"Double bogey (max)"})[rel] || (rel > 0 ? "+" + rel : String(rel));
+}
+function renderContest(T){
+  const c = CONTESTS.find(c => c.h === hole + 1), box = $("contest");
+  box.classList.toggle("hide", !c); if (!c) return;
+  const e = T.x[c.id];
+  $("cTitle").textContent = "Hole " + c.h + " challenge: " + c.name;
+  $("cHelp").textContent = (e ? "Saved: " + pname(T, e.w) + ", " + e.d + " " + c.unit + ". " : "") + "Tap your team's player, enter the " + (c.unit === "yds" ? "drive in yards" : "distance in feet") + ", then Save entry.";
+  $("cLab").textContent = c.unit === "yds" ? "Drive (yards)" : "Distance (feet)";
+  $("cWho").innerHTML = ["a","b"].map(w => `<button data-act="cWho" data-w="${w}" class="${cPick === w ? "sel" : ""}">${esc(pname(T, w))}</button>`).join("");
+}
+function chalRows(c){
+  return teams.filter(T => T.x[c.id]).map(T => ({T, e:T.x[c.id]})).sort((p, q) => c.low ? p.e.d - q.e.d : q.e.d - p.e.d);
+}
+const chalLead = {};
+function renderChal(){
+  $("chal").innerHTML = CONTESTS.map(c => {
+    const r = chalRows(c);
+    const lead = r[0] ? `<div class="w"><b>${esc(pname(r[0].T, r[0].e.w))}</b> (${esc(tname(r[0].T))}) · ${r[0].e.d} ${c.unit}</div>` : '<div class="o">No entries yet</div>';
+    const rest = r.slice(1).map(o => `${esc(pname(o.T, o.e.w))} ${o.e.d}`).join(" · ");
+    return `<div class="ch"><div class="t">${c.name} <small>Hole ${c.h} · par ${PARS[c.h-1]} · ${YDS[c.h-1]} yds</small></div>${lead}${rest ? `<div class="o">${rest}</div>` : ""}</div>`;
   }).join("");
+  for (const c of CONTESTS) {
+    const top = chalRows(c)[0], key = top ? top.T.t + top.e.w + top.e.d : "";
+    if (ready && top && chalLead[c.id] !== undefined && chalLead[c.id].slice(0, 2) !== key.slice(0, 2))
+      banner(`${pname(top.T, top.e.w)} leads ${c.name.toLowerCase()} on ${c.h}: ${top.e.d} ${c.unit}`);
+    chalLead[c.id] = key;
+  }
 }
 function render(){
   renderPick();
-  if (!$("vCard").classList.contains("hide")) { renderBoard(); renderGrid(); if (me) renderEntry(); }
+  if (!$("vCard").classList.contains("hide")) { renderBoard(); renderGrid(); renderChal(); if (me) renderEntry(); }
 }
 
 function openCard(){
@@ -298,7 +394,7 @@ document.addEventListener("click", e => {
   if (act === "back") { me = null; remember(); show("vPick"); }
   if (act === "saveNames") {
     const T = teams[me - 1], a = $("nmA").value.trim(), bb = $("nmB").value.trim();
-    if (!a || !bb) { alertBox("Enter both players' names."); return; }
+    if (!a || !bb) { $("nmMsg").textContent = "Enter both players' names."; return; }
     T.n = $("nmTeam").value.trim().slice(0,24); T.a = a.slice(0,24); T.b = bb.slice(0,24); T.v = Date.now();
     remember(); publish(); openCard();
   }
@@ -306,29 +402,37 @@ document.addEventListener("click", e => {
   if (act === "switch") { me = null; remember(); renderPick(); show("vPick"); }
   if (act === "go") loadHole(Number(b.dataset.h));
   if (act === "minus") { draft = Math.max(1, draft - 1); renderEntry(); }
-  if (act === "plus") { draft = Math.min(20, draft + 1); renderEntry(); }
-  if (act === "ball") { ball = b.dataset.v; renderEntry(); }
+  if (act === "plus") { draft = Math.min(PARS[hole] + 2, draft + 1); renderEntry(); }
   if (act === "save" || act === "clear") {
     const T = teams[me - 1];
-    if (act === "save" && !ball) { $("msg").textContent = "Pick whose ball counted first."; return; }
-    T.s[hole] = act === "save" ? draft : null; T.u[hole] = act === "save" ? ball : ""; T.v = Date.now();
+    T.s[hole] = act === "save" ? draft : null; T.v = Date.now();
+    const done = hole;
     remember(); publish();
-    if (act === "save") { const next = T.s.findIndex((x, i) => x == null && i > hole); loadHole(next < 0 ? hole : next); $("msg").textContent = "Hole saved."; }
-    else loadHole(hole);
-    renderBoard(); renderGrid();
+    if (act === "save") { const next = T.s.findIndex((x, i) => x == null && i > hole); loadHole(next < 0 ? hole : next); say("✓ Hole " + (done + 1) + " saved: " + T.s[done], "ok"); }
+    else { loadHole(hole); say("Hole " + (done + 1) + " cleared", "ok"); }
+    renderBoard(); renderGrid(); renderChal();
   }
-  if (act === "copy") {
-    const lines = teams.map(T => { const c = calc(T); return `${tname(T)} (${pname(T,"a")} / ${pname(T,"b")}): ${c.thru ? c.tot + " (" + fmtPar(c.toPar) + ") thru " + c.thru : "no score"} | ${T.s.map(x => x == null ? "-" : x).join(" ")}`; });
-    navigator.clipboard.writeText("Wilco Christmas Golf, The Florida Club\n" + lines.join("\n")).then(() => alertBox("Results copied."), () => alertBox("Copy failed on this phone."));
+  if (act === "cWho") { cPick = b.dataset.w; renderContest(teams[me - 1]); }
+  if (act === "cSave" || act === "cClear") {
+    const c = CONTESTS.find(c => c.h === hole + 1), T = teams[me - 1]; if (!c) return;
+    if (act === "cSave") {
+      const d = Number($("cDist").value);
+      if (!cPick) { $("cMsg").textContent = "Tap the player first."; return; }
+      if (!(d > 0 && d < 1000)) { $("cMsg").textContent = "Enter the distance."; return; }
+      T.x[c.id] = {w:cPick, d:Math.round(d * 10) / 10};
+      $("cMsg").textContent = "✓ Saved: " + pname(T, cPick) + ", " + T.x[c.id].d + " " + c.unit;
+    } else { delete T.x[c.id]; $("cMsg").textContent = "Entry cleared."; }
+    T.v = Date.now(); remember(); publish(); renderContest(T); renderChal();
   }
 });
+function say(t, cls){ const m = $("msg"); m.textContent = t; m.className = cls || ""; }
 function alertBox(t){ const m = $("msg"); if (m && me) m.textContent = t; else { const p = document.createElement("p"); p.className = "note"; p.textContent = t; document.querySelector("main").prepend(p); setTimeout(() => p.remove(), 3000); } }
 
 // ---------- start ----------
 renderPick();
 if (me) { const T = teams[me - 1]; if (T.a && T.b) openCard(); }
 setLive(false, "Connecting");
-connect(); poll();
+connect(); poll().then(() => setTimeout(() => { renderChal(); ready = true; renderBoard(); }, 1500));
 if (pending) publish();
 }
 </script>
