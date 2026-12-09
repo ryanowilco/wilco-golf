@@ -127,7 +127,7 @@ button.hdr{min-height:36px;padding:4px 10px;background:#000;color:#fff;border:1.
 <main>
  <section id="vPick">
   <h2>Who are you?</h2>
-  <p class="note">Pick your team. Only your team's card can be changed from this phone. Everyone sees the leaderboard.</p>
+  <p class="note">Tap your team. Only your team's card can be changed from this phone. Everyone sees the leaderboard.</p>
   <div class="teams" id="teamBtns"></div>
   <button class="watchTile" data-act="watch"><b>Just watching</b><span>Show the leaderboard</span></button>
   <h2>Rules</h2>
@@ -256,7 +256,8 @@ function clean(d){
     if (e && (e.w === "a" || e.w === "b") && Number(e.d) > 0 && Number(e.d) < 1000) x[c.id] = {w:e.w, d:Math.round(Number(e.d) * 10) / 10}; }
   return {t, n:str(d.n), a:str(d.a), b:str(d.b), s, x, v:Number(d.v) || 0};
 }
-const tname = T => T.n || ("Team " + T.t);
+const NAMES = ["Rubbered Up","Long Poles, No Sags","Big Loads, Short Circuits","Lubed for the Long Pull"];
+const tname = T => NAMES[T.t - 1];
 const pname = (T, w) => PLAYERS[T.t - 1][w === "a" ? 0 : 1];
 
 // ---------- scoring ----------
@@ -316,7 +317,7 @@ function show(v){ $("homeBtn").classList.toggle("hide", v === "vPick"); for (con
 function renderPick(){
   const html = teams.map((T, i) => {
     const ppl = esc(pname(T,"a")) + " &amp; " + esc(pname(T,"b"));
-    return `<button data-act="pick" data-t="${i+1}"><b>${esc(tname(T))}</b><span>${ppl}</span><span>${TEE[i]}${T.n ? "" : " · not checked in"}</span></button>`;
+    return `<button data-act="pick" data-t="${i+1}"><b>${esc(tname(T))}</b><span>${ppl}</span><span>${TEE[i]}</span></button>`;
   }).join("");
   if ($("teamBtns").innerHTML !== html) $("teamBtns").innerHTML = html;
 }
@@ -500,8 +501,7 @@ document.addEventListener("click", e => {
   if (act === "pick") {
     const t = Number(b.dataset.t), T = teams[t - 1];
     me = t; watching = false; remember();
-    if (T.n) openCard();
-    else { $("nmTitle").textContent = "Team " + t + " check-in"; $("nmPpl").textContent = pname(T,"a") + " & " + pname(T,"b") + " · " + TEE[t - 1]; $("nmTeam").value = ""; $("nmMsg").textContent = ""; show("vNames"); }
+    openCard();
   }
   if (act === "back") { me = null; remember(); show("vPick"); }
   if (act === "saveNames") {
@@ -549,7 +549,7 @@ window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferr
 window.addEventListener("appinstalled", () => $("instAndroid").classList.add("hide"));
 if (!standalone && /iPhone|iPad|iPod/.test(navigator.userAgent)) $("instIos").classList.remove("hide");
 renderPick();
-if (me) { const T = teams[me - 1]; if (T.n) openCard(); }
+if (me) openCard();
 setLive(false, "Connecting");
 connect(); poll().then(() => setTimeout(() => { renderChal(); finalShown = teams.every(T => T.s.every(x => x != null)); ready = true; renderBoard(); renderFinal(); }, 1500));
 if (pending) publish();
