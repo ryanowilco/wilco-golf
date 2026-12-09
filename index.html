@@ -63,7 +63,9 @@ tr.me td{background:#fbe9e9;font-weight:bold}
 .grid td,.grid th{padding:5px 3px;font-size:13px;min-width:26px}
 .grid .sub{background:#eee;font-weight:bold}
 .note{font-size:13px;color:var(--muted)}
-.rules li{margin-bottom:4px}
+.rules li{margin-bottom:6px}.rules ol,.rules ul{margin:0;padding-left:20px}.rules ul{margin-bottom:10px;list-style:none;padding-left:0}
+.watchTile{display:block;width:100%;margin-top:10px;text-align:left;padding:14px;min-height:72px;background:#000;color:#fff;border-color:#000}
+.watchTile b{display:block;font-size:19px}.watchTile span{display:block;font-size:13px;color:#ccc}
 .hide{display:none}
 .inst{margin-top:16px;border:2px solid #000}.inst b{font-size:16px}
 .lrow .th small{display:block;font-size:11px;color:var(--muted);font-weight:normal;white-space:nowrap}.lrow.lead .th small{color:#bbb}
@@ -127,7 +129,36 @@ button.hdr{min-height:36px;padding:4px 10px;background:#000;color:#fff;border:1.
   <h2>Who are you?</h2>
   <p class="note">Pick your team. Only your team's card can be changed from this phone. Everyone sees the leaderboard.</p>
   <div class="teams" id="teamBtns"></div>
-  <p><button class="link" data-act="watch">Just watching: show the leaderboard</button></p>
+  <button class="watchTile" data-act="watch"><b>Just watching</b><span>Show the leaderboard</span></button>
+  <h2>Rules</h2>
+  <div class="card rules">
+   <ol>
+    <li><b>Two-person scramble.</b> Both players hit every shot. Pick the best ball and both play the next shot from there. Repeat until the ball is holed.</li>
+    <li><b>Placing your ball.</b> Drop or place within one club length of the chosen spot, no closer to the hole and in the same condition: fairway stays fairway, rough stays rough, a bunker stays in the bunker. On the green, put it right next to the marker.</li>
+    <li><b>Double bogey pick-up.</b> No score over double bogey. Once you are lying double bogey without holing out, pick up and write double. It keeps the pace moving.</li>
+    <li><b>Must putt out.</b> No gimmes. The only exception is the double bogey pick-up.</li>
+    <li><b>Normal penalties.</b> Out of bounds, water and lost balls cost a stroke as usual, but only when both players' shots are unplayable.</li>
+    <li><b>Low score wins.</b> The team with the lowest total for 18 holes wins.</li>
+   </ol>
+  </div>
+  <h2>Challenge holes</h2>
+  <div class="card rules">
+   <ul>
+    <li><b>Hole 6 (par 3): closest to the pin</b></li>
+    <li><b>Hole 8 (par 5): long drive</b></li>
+    <li><b>Hole 9 (par 4): longest putt</b></li>
+    <li><b>Hole 17 (par 3): closest to the pin</b></li>
+    <li><b>Hole 18 (par 4): longest putt</b></li>
+   </ul>
+   <ol>
+    <li><b>These are individual challenges.</b> Each player's own shot counts, separate from the team scramble score.</li>
+    <li><b>Closest to the pin:</b> the tee shot has to finish on the green. Measure from the ball to the hole.</li>
+    <li><b>Long drive:</b> the drive has to finish in the fairway. Use the cart GPS to measure it: the hole's yardage minus the yards left to the pin.</li>
+    <li><b>Longest putt:</b> the longest putt holed on that green. Measure from where the putt was hit to the hole.</li>
+    <li><b>Measuring:</b> each foursome has a tape measure for closest to the pin and longest putt. If the distance is longer than the tape, step it off heel to toe on your honor.</li>
+    <li><b>Entering it:</b> on the challenge hole, tap the player who hit it and enter the distance. The Challenges board shows who is leading.</li>
+   </ol>
+  </div>
   <div class="card inst hide" id="instAndroid">
    <b>Put it on your home screen</b>
    <p class="note">Opens like an app from the cart, with the Wilco seal.</p>
