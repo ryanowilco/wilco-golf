@@ -116,9 +116,8 @@ button.hdr{min-height:36px;padding:4px 10px;background:#000;color:#fff;border:1.
  <section id="vNames" class="hide">
   <div class="card">
    <h2 id="nmTitle">Team</h2>
-   <label for="nmTeam">Team name (optional)</label><input id="nmTeam" maxlength="24" autocomplete="off">
-   <label for="nmA">Player A</label><input id="nmA" maxlength="24" autocomplete="off">
-   <label for="nmB">Player B</label><input id="nmB" maxlength="24" autocomplete="off">
+   <p id="nmPpl" style="font-size:18px;font-weight:bold;margin:4px 0 14px"></p>
+   <label for="nmTeam">Pick your team name</label><input id="nmTeam" maxlength="24" autocomplete="off" placeholder="e.g. Grip It and Rip It">
    <div class="row"><button data-act="back">Back</button><button class="pri" data-act="saveNames">Start scoring</button></div>
    <p class="note" id="nmMsg" style="color:var(--red);font-weight:bold"></p>
   </div>
@@ -158,7 +157,7 @@ button.hdr{min-height:36px;padding:4px 10px;background:#000;color:#fff;border:1.
 </main>
 <script>
 {
-const TOPIC = "wilco-xmas-golf-376babdcc397e71d";
+const TOPIC = "wilco-xmas-golf-9b6764c43b9e54fc";
 const BASE = "https://ntfy.sh/" + TOPIC;
 const PARS = [4,4,3,5,4,3,4,5,4, 4,5,4,5,3,4,4,3,4];
 const YDS = [312,359,179,458,324,148,288,496,400, 311,513,417,471,132,350,330,152,415]; // white tees
@@ -169,7 +168,8 @@ const CONTESTS = [
   {id:"ctp17", h:17, name:"Closest to the pin", unit:"ft",  low:true},
   {id:"lp18",  h:18, name:"Longest putt",       unit:"ft",  low:false},
 ];
-const TEE = ["7:30 group","7:30 group","2nd group","2nd group"];
+const TEE = ["7:27 AM tee time","7:27 AM tee time","7:36 AM tee time","7:36 AM tee time"];
+const PLAYERS = [["Ryan","Thomas"],["Max","Nate"],["Paul","Chad"],["Robbie","Rob Jr."]];
 const LS = "wilcoGolf:" + TOPIC;
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -195,7 +195,7 @@ function clean(d){
   return {t, n:str(d.n), a:str(d.a), b:str(d.b), s, x, v:Number(d.v) || 0};
 }
 const tname = T => T.n || ("Team " + T.t);
-const pname = (T, w) => (w === "a" ? T.a : T.b) || ("Player " + w.toUpperCase());
+const pname = (T, w) => PLAYERS[T.t - 1][w === "a" ? 0 : 1];
 
 // ---------- scoring ----------
 function calc(T){
@@ -253,8 +253,8 @@ function show(v){ $("homeBtn").classList.toggle("hide", v === "vPick"); for (con
 
 function renderPick(){
   const html = teams.map((T, i) => {
-    const ppl = T.a || T.b ? esc(pname(T,"a")) + " &amp; " + esc(pname(T,"b")) : "Not checked in yet";
-    return `<button data-act="pick" data-t="${i+1}"><b>${esc(tname(T))}</b><span>${ppl}</span><span>${TEE[i]}</span></button>`;
+    const ppl = esc(pname(T,"a")) + " &amp; " + esc(pname(T,"b"));
+    return `<button data-act="pick" data-t="${i+1}"><b>${esc(tname(T))}</b><span>${ppl}</span><span>${TEE[i]}${T.n ? "" : " · not checked in"}</span></button>`;
   }).join("");
   if ($("teamBtns").innerHTML !== html) $("teamBtns").innerHTML = html;
 }
@@ -418,14 +418,14 @@ document.addEventListener("click", e => {
   if (act === "pick") {
     const t = Number(b.dataset.t), T = teams[t - 1];
     me = t; watching = false; remember();
-    if (T.a && T.b) openCard();
-    else { $("nmTitle").textContent = "Team " + t + " check-in"; $("nmTeam").value = T.n; $("nmA").value = T.a; $("nmB").value = T.b; show("vNames"); }
+    if (T.n) openCard();
+    else { $("nmTitle").textContent = "Team " + t + " check-in"; $("nmPpl").textContent = pname(T,"a") + " & " + pname(T,"b") + " · " + TEE[t - 1]; $("nmTeam").value = ""; $("nmMsg").textContent = ""; show("vNames"); }
   }
   if (act === "back") { me = null; remember(); show("vPick"); }
   if (act === "saveNames") {
-    const T = teams[me - 1], a = $("nmA").value.trim(), bb = $("nmB").value.trim();
-    if (!a || !bb) { $("nmMsg").textContent = "Enter both players' names."; return; }
-    T.n = $("nmTeam").value.trim().slice(0,24); T.a = a.slice(0,24); T.b = bb.slice(0,24); T.v = Date.now();
+    const T = teams[me - 1], n = $("nmTeam").value.trim();
+    if (!n) { $("nmMsg").textContent = "Give your team a name first."; return; }
+    T.n = n.slice(0,24); T.a = pname(T,"a"); T.b = pname(T,"b"); T.v = Date.now();
     remember(); publish(); openCard();
   }
   if (act === "watch") { me = null; watching = true; remember(); openCard(); }
@@ -461,7 +461,7 @@ function alertBox(t){ const m = $("msg"); if (m && me) m.textContent = t; else {
 // ---------- start ----------
 soundLabel();
 renderPick();
-if (me) { const T = teams[me - 1]; if (T.a && T.b) openCard(); }
+if (me) { const T = teams[me - 1]; if (T.n) openCard(); }
 setLive(false, "Connecting");
 connect(); poll().then(() => setTimeout(() => { renderChal(); ready = true; renderBoard(); }, 1500));
 if (pending) publish();
