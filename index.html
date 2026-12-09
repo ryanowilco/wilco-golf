@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wilco Christmas Golf</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+:root{--red:#B60000;--ink:#111;--muted:#666;--line:#d4d4d4;--bg:#ebebeb;--card:#fff;--ok:#1d7a3a;--warn:#b26a00}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Arial,Helvetica,sans-serif;-webkit-text-size-adjust:100%}
+header{background:#000;color:#fff;padding:10px 14px;display:flex;align-items:center;gap:12px;border-bottom:4px solid var(--red);position:sticky;top:0;z-index:5}
+header img{width:46px;height:46px;flex:none}
+header h1{font-size:18px;margin:0;line-height:1.1}
+header p{margin:2px 0 0;font-size:12px;color:#ccc}
+#live{margin-left:auto;font-size:12px;white-space:nowrap;display:flex;align-items:center;gap:6px}
+#live i{width:10px;height:10px;border-radius:50%;background:#999;display:inline-block}
+#live.on i{background:#3ecf6a}#live.off i{background:#e04545}
+main{max-width:760px;margin:0 auto;padding:12px}
+h2{font-size:15px;margin:18px 0 8px;text-transform:none;color:var(--red)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:12px}
+button{font:inherit;cursor:pointer;border-radius:8px;border:2px solid #000;background:#fff;color:#000;min-height:44px;padding:8px 12px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button.pri{background:var(--red);border-color:var(--red);color:#fff;font-weight:bold}
+button.link{border:0;background:none;color:var(--red);text-decoration:underline;min-height:36px;padding:4px}
+.teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.teams button{text-align:left;padding:14px;min-height:96px;border-color:var(--line);background:#fff}
+.teams button b{display:block;font-size:19px}
+.teams button span{display:block;font-size:13px;color:var(--muted)}
+input{font:inherit;font-size:16px;width:100%;padding:10px;border:2px solid #999;border-radius:8px;margin:4px 0 10px}
+label{font-size:13px;font-weight:bold}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:center}
+th{font-size:12px;color:var(--muted);font-weight:bold}
+td.l,th.l{text-align:left}
+tr.me td{background:#fbe9e9;font-weight:bold}
+.pos{font-weight:bold;color:var(--red);font-size:17px}
+.under{color:var(--red);font-weight:bold}
+.tag{font-size:12px;font-weight:bold;padding:2px 6px;border-radius:4px;white-space:nowrap}
+.tag.ok{background:#d9f2e0;color:var(--ok)}.tag.need{background:#fff0d6;color:var(--warn)}.tag.bad{background:#fbd5d5;color:var(--red)}
+.chips{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;margin-bottom:10px}
+.chips button{min-height:38px;padding:0;font-size:14px;border:1px solid #999}
+.chips button.done{background:#222;color:#fff;border-color:#222}
+.chips button.cur{outline:3px solid var(--red);outline-offset:1px}
+.hole{display:flex;justify-content:space-between;align-items:baseline}
+.hole b{font-size:26px}.hole span{color:var(--muted)}
+.step{display:grid;grid-template-columns:72px 1fr 72px;align-items:center;gap:10px;margin:10px 0}
+.step button{font-size:32px;min-height:64px;font-weight:bold}
+.step output{font-size:56px;font-weight:bold;text-align:center;line-height:1}
+.step small{display:block;font-size:13px;color:var(--muted);font-weight:normal}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 12px}
+.who button.sel{background:#000;color:#fff}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.scroll{overflow-x:auto}
+.grid td,.grid th{padding:5px 3px;font-size:13px;min-width:26px}
+.grid .sub{background:#eee;font-weight:bold}
+.note{font-size:13px;color:var(--muted)}
+.rules li{margin-bottom:4px}
+.hide{display:none}
+</style>
+</head>
+<body>
+<header>
+ <img src="data:image/png;base64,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" alt="Wilco Electrical seal">
+ <div><h1>Wilco Christmas Golf</h1><p>The Florida Club, Stuart · Fri Dec 11 · 2-man best ball</p></div>
+ <div id="live"><i></i><span>Connecting</span></div>
+</header>
+<main>
+ <section id="vPick">
+  <h2>Who are you?</h2>
+  <p class="note">Pick your team. Only your team's card can be changed from this phone. Everyone sees the leaderboard.</p>
+  <div class="teams" id="teamBtns"></div>
+  <p><button class="link" data-act="watch">Just watching: show the leaderboard</button></p>
+ </section>
+
+ <section id="vNames" class="hide">
+  <div class="card">
+   <h2 id="nmTitle">Team</h2>
+   <label for="nmTeam">Team name (optional)</label><input id="nmTeam" maxlength="24" autocomplete="off">
+   <label for="nmA">Player A</label><input id="nmA" maxlength="24" autocomplete="off">
+   <label for="nmB">Player B</label><input id="nmB" maxlength="24" autocomplete="off">
+   <div class="row"><button data-act="back">Back</button><button class="pri" data-act="saveNames">Start scoring</button></div>
+  </div>
+ </section>
+
+ <section id="vCard" class="hide">
+  <h2>Leaderboard</h2>
+  <div class="card"><div id="board"></div></div>
+
+  <div id="entry">
+   <h2 id="myTitle">Your card</h2>
+   <div class="card">
+    <div class="chips" id="chips"></div>
+    <div class="hole"><b id="hNum">Hole 1</b><span id="hPar">Par 4</span></div>
+    <div class="step"><button data-act="minus" aria-label="One stroke less">−</button><output id="hScore">4</output><button data-act="plus" aria-label="One stroke more">+</button></div>
+    <div class="note" style="text-align:center" id="hRel"></div>
+    <p style="margin:10px 0 4px;font-weight:bold;font-size:14px">Whose ball counted?</p>
+    <div class="who"><button data-act="ball" data-v="a" id="bA">A</button><button data-act="ball" data-v="b" id="bB">B</button></div>
+    <div class="row"><button data-act="clear">Clear hole</button><button class="pri" data-act="save">Save hole</button></div>
+    <p class="note" id="msg"></p>
+   </div>
+   <div class="card"><b>Ball-use check</b> <span class="note">(each player's ball at least 2 times on each nine)</span><div id="rule" style="margin-top:6px"></div></div>
+  </div>
+
+  <h2>Hole by hole</h2>
+  <div class="card scroll"><div id="grid"></div></div>
+
+  <div class="card"><b>Rules</b>
+   <ul class="rules note">
+    <li>Two-man best ball. Both players play their own ball; the team's score on each hole is the better of the two.</li>
+    <li>Each player's ball must be the one counted at least 2 times on the front nine and 2 times on the back nine.</li>
+    <li>Low score to par wins. Pars are from the course listing: check them against the printed card.</li>
+   </ul>
+   <div class="row"><button data-act="copy">Copy results</button><button data-act="switch">Change team</button></div>
+  </div>
+ </section>
+</main>
+<script>
+{
+const TOPIC = "wilco-xmas-golf-6ed7129ed6ad2957";
+const BASE = "https://ntfy.sh/" + TOPIC;
+const PARS = [4,4,3,5,4,3,4,5,4, 4,5,4,5,3,4,4,3,4];
+const TEE = ["7:30 group","7:30 group","2nd group","2nd group"];
+const LS = "wilcoGolf:" + TOPIC;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const blank = i => ({t:i+1, n:"", a:"", b:"", s:Array(18).fill(null), u:Array(18).fill(""), v:0});
+let teams = [0,1,2,3].map(blank);
+let me = null, watching = false, hole = 0, draft = null, ball = "", pending = false;
+
+// ---------- local memory ----------
+try { const m = JSON.parse(localStorage.getItem(LS) || "{}");
+  if (m.team) for (const k of [0,1,2,3]) if (m.team[k]) teams[k] = clean(m.team[k]) || teams[k];
+  if (m.me) me = m.me; if (m.pending) pending = true; } catch (e) {}
+function remember(){ try { localStorage.setItem(LS, JSON.stringify({me, pending, team:teams})); } catch (e) {} }
+
+function clean(d){
+  if (!d || typeof d !== "object") return null;
+  const t = Number(d.t); if (!(t >= 1 && t <= 4)) return null;
+  const str = x => String(x == null ? "" : x).slice(0, 24).trim();
+  const s = Array.isArray(d.s) ? d.s.slice(0,18).map(x => Number.isInteger(x) && x >= 1 && x <= 20 ? x : null) : [];
+  const u = Array.isArray(d.u) ? d.u.slice(0,18).map(x => x === "a" || x === "b" ? x : "") : [];
+  while (s.length < 18) s.push(null); while (u.length < 18) u.push("");
+  return {t, n:str(d.n), a:str(d.a), b:str(d.b), s, u, v:Number(d.v) || 0};
+}
+const tname = T => T.n || ("Team " + T.t);
+const pname = (T, w) => (w === "a" ? T.a : T.b) || ("Player " + w.toUpperCase());
+
+// ---------- scoring ----------
+function calc(T){
+  let thru = 0, tot = 0, par = 0;
+  T.s.forEach((x, i) => { if (x != null) { thru++; tot += x; par += PARS[i]; } });
+  const nines = [0, 9].map(f => {
+    let a = 0, b = 0, left = 0;
+    for (let i = f; i < f + 9; i++) { if (T.u[i] === "a") a++; else if (T.u[i] === "b") b++; if (T.s[i] == null) left++; }
+    const need = Math.max(0, 2 - a) + Math.max(0, 2 - b);
+    return {a, b, left, need, st: need === 0 ? "ok" : need > left ? "bad" : "need"};
+  });
+  const st = nines.some(n => n.st === "bad") ? "bad" : nines.every(n => n.st === "ok") ? "ok" : "need";
+  return {thru, tot, toPar: thru ? tot - par : null, nines, st};
+}
+const fmtPar = x => x == null ? "–" : x === 0 ? "E" : x > 0 ? "+" + x : String(x);
+
+// ---------- sync (ntfy.sh relay) ----------
+function apply(d){
+  const T = clean(d); if (!T) return;
+  const cur = teams[T.t - 1];
+  if (T.v <= cur.v) return;
+  if (me === T.t && pending) return;     // our unsent edit is newer
+  teams[T.t - 1] = T; remember(); render();
+}
+let es = null;
+function connect(){
+  try { es && es.close(); } catch (e) {}
+  es = new EventSource(BASE + "/sse?since=all");
+  es.onopen = () => setLive(true);
+  es.onmessage = e => { try { const m = JSON.parse(e.data); if (m.event && m.event !== "message") return; apply(JSON.parse(m.message)); } catch (x) {} };
+  es.onerror = () => setLive(false);
+}
+async function poll(){
+  try {
+    const r = await fetch(BASE + "/json?poll=1&since=all", {cache:"no-store"});
+    const txt = await r.text();
+    txt.split("\n").forEach(l => { if (!l.trim()) return; try { const m = JSON.parse(l); if (m.event === "message") apply(JSON.parse(m.message)); } catch (x) {} });
+  } catch (e) {}
+}
+async function publish(){
+  if (!me) return;
+  const T = teams[me - 1];
+  pending = true; remember(); setLive(null, "Saving");
+  try {
+    const r = await fetch(BASE, {method:"POST", body: JSON.stringify(T)});
+    if (!r.ok) throw new Error(r.status);
+    pending = false; remember(); setLive(true);
+  } catch (e) { setLive(false, "No signal: will resend"); }
+}
+function setLive(on, text){
+  const el = $("live");
+  if (on === null) { el.className = ""; } else el.className = on ? "on" : "off";
+  el.querySelector("span").textContent = text || (pending ? "Waiting to send" : on ? "Live" : "Reconnecting");
+}
+setInterval(() => { if (pending) publish(); }, 8000);
+setInterval(poll, 30000);
+window.addEventListener("online", () => { if (pending) publish(); connect(); });
+
+// ---------- views ----------
+function show(v){ for (const id of ["vPick","vNames","vCard"]) $(id).classList.toggle("hide", id !== v); window.scrollTo(0,0); }
+
+function renderPick(){
+  $("teamBtns").innerHTML = teams.map((T, i) => {
+    const ppl = T.a || T.b ? esc(pname(T,"a")) + " &amp; " + esc(pname(T,"b")) : "Not checked in yet";
+    return `<button data-act="pick" data-t="${i+1}"><b>${esc(tname(T))}</b><span>${ppl}</span><span>${TEE[i]}</span></button>`;
+  }).join("");
+}
+
+function renderBoard(){
+  const rows = teams.map(T => ({T, c: calc(T)}));
+  rows.sort((x, y) => (x.c.toPar == null) - (y.c.toPar == null) || (x.c.toPar - y.c.toPar) || (y.c.thru - x.c.thru) || x.T.t - y.T.t);
+  const pos = r => r.c.toPar == null ? "" : (rows.filter(o => o.c.toPar != null && o.c.toPar < r.c.toPar).length + 1) +
+    (rows.filter(o => o !== r && o.c.toPar === r.c.toPar).length ? "T" : "");
+  const tag = {ok:'<span class="tag ok">OK</span>', need:'<span class="tag need">Open</span>', bad:'<span class="tag bad">Broken</span>'};
+  $("board").innerHTML = `<table><thead><tr><th>Pos</th><th class="l">Team</th><th>Thru</th><th>Score</th><th>To par</th><th>Ball rule</th></tr></thead><tbody>` +
+    rows.map(r => `<tr class="${r.T.t === me ? "me" : ""}"><td class="pos">${pos(r)}</td><td class="l">${esc(tname(r.T))}<div class="note">${esc(pname(r.T,"a"))} / ${esc(pname(r.T,"b"))}</div></td>
+      <td>${r.c.thru || "–"}</td><td>${r.c.thru ? r.c.tot : "–"}</td><td class="${r.c.toPar < 0 ? "under" : ""}" style="font-size:18px;font-weight:bold">${fmtPar(r.c.toPar)}</td><td>${r.c.thru ? tag[r.c.st] : "–"}</td></tr>`).join("") +
+    `</tbody></table>`;
+}
+
+function renderGrid(){
+  const sum = (a, f) => a.slice(f, f + 9).reduce((s, x) => s + (x || 0), 0);
+  const any = (a, f) => a.slice(f, f + 9).some(x => x != null);
+  let h = `<table class="grid"><thead><tr><th class="l">Hole</th>`;
+  for (let i = 0; i < 18; i++) { h += `<th>${i+1}</th>`; if (i === 8) h += `<th class="sub">Out</th>`; }
+  h += `<th class="sub">In</th><th class="sub">Tot</th></tr><tr><th class="l">Par</th>`;
+  for (let i = 0; i < 18; i++) { h += `<th>${PARS[i]}</th>`; if (i === 8) h += `<th class="sub">${sum(PARS,0)}</th>`; }
+  h += `<th class="sub">${sum(PARS,9)}</th><th class="sub">${sum(PARS,0)+sum(PARS,9)}</th></tr></thead><tbody>`;
+  for (const T of teams) {
+    h += `<tr class="${T.t === me ? "me" : ""}"><td class="l">${esc(tname(T))}</td>`;
+    for (let i = 0; i < 18; i++) {
+      const x = T.s[i];
+      h += `<td class="${x != null && x < PARS[i] ? "under" : ""}">${x == null ? "" : x}</td>`;
+      if (i === 8) h += `<td class="sub">${any(T.s,0) ? sum(T.s,0) : ""}</td>`;
+    }
+    const ti = any(T.s,0) || any(T.s,9);
+    h += `<td class="sub">${any(T.s,9) ? sum(T.s,9) : ""}</td><td class="sub">${ti ? sum(T.s,0) + sum(T.s,9) : ""}</td></tr>`;
+  }
+  $("grid").innerHTML = h + "</tbody></table>";
+}
+
+function loadHole(i){
+  hole = i; const T = teams[me - 1];
+  draft = T.s[i] != null ? T.s[i] : PARS[i];
+  ball = T.u[i] || "";
+  $("msg").textContent = "";
+  renderEntry();
+}
+function renderEntry(){
+  if (!me) return;
+  const T = teams[me - 1];
+  $("myTitle").textContent = "Your card: " + tname(T);
+  $("chips").innerHTML = PARS.map((p, i) => `<button data-act="go" data-h="${i}" class="${T.s[i] != null ? "done" : ""} ${i === hole ? "cur" : ""}" aria-label="Hole ${i+1}">${i+1}</button>`).join("");
+  $("hNum").textContent = "Hole " + (hole + 1);
+  $("hPar").textContent = "Par " + PARS[hole] + (T.s[hole] != null ? " · saved " + T.s[hole] : "");
+  $("hScore").textContent = draft;
+  const rel = draft - PARS[hole];
+  $("hRel").textContent = ({"-3":"Albatross","-2":"Eagle","-1":"Birdie","0":"Par","1":"Bogey","2":"Double bogey"})[rel] || (rel > 0 ? "+" + rel : String(rel));
+  $("bA").textContent = pname(T, "a"); $("bB").textContent = pname(T, "b");
+  $("bA").classList.toggle("sel", ball === "a"); $("bB").classList.toggle("sel", ball === "b");
+  const c = calc(T);
+  $("rule").innerHTML = c.nines.map((n, k) => {
+    const lab = k ? "Back nine" : "Front nine";
+    const t = n.st === "ok" ? '<span class="tag ok">OK</span>' : n.st === "bad" ? '<span class="tag bad">Can\'t be met</span>' :
+      `<span class="tag need">Still owed: ${[["a",n.a],["b",n.b]].filter(x => x[1] < 2).map(x => esc(pname(T,x[0])) + " " + (2 - x[1])).join(", ")}</span>`;
+    return `<div style="margin:4px 0">${lab}: ${esc(pname(T,"a"))} ${n.a}, ${esc(pname(T,"b"))} ${n.b} · ${n.left} holes left ${t}</div>`;
+  }).join("");
+}
+function render(){
+  renderPick();
+  if (!$("vCard").classList.contains("hide")) { renderBoard(); renderGrid(); if (me) renderEntry(); }
+}
+
+function openCard(){
+  $("entry").classList.toggle("hide", !me);
+  show("vCard");
+  if (me) { const T = teams[me - 1]; const next = T.s.findIndex(x => x == null); loadHole(next < 0 ? 17 : next); }
+  render();
+}
+
+// ---------- actions ----------
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-act]"); if (!b) return;
+  const act = b.dataset.act;
+  if (act === "pick") {
+    const t = Number(b.dataset.t), T = teams[t - 1];
+    me = t; watching = false; remember();
+    if (T.a && T.b) openCard();
+    else { $("nmTitle").textContent = "Team " + t + " check-in"; $("nmTeam").value = T.n; $("nmA").value = T.a; $("nmB").value = T.b; show("vNames"); }
+  }
+  if (act === "back") { me = null; remember(); show("vPick"); }
+  if (act === "saveNames") {
+    const T = teams[me - 1], a = $("nmA").value.trim(), bb = $("nmB").value.trim();
+    if (!a || !bb) { alertBox("Enter both players' names."); return; }
+    T.n = $("nmTeam").value.trim().slice(0,24); T.a = a.slice(0,24); T.b = bb.slice(0,24); T.v = Date.now();
+    remember(); publish(); openCard();
+  }
+  if (act === "watch") { me = null; watching = true; remember(); openCard(); }
+  if (act === "switch") { me = null; remember(); renderPick(); show("vPick"); }
+  if (act === "go") loadHole(Number(b.dataset.h));
+  if (act === "minus") { draft = Math.max(1, draft - 1); renderEntry(); }
+  if (act === "plus") { draft = Math.min(20, draft + 1); renderEntry(); }
+  if (act === "ball") { ball = b.dataset.v; renderEntry(); }
+  if (act === "save" || act === "clear") {
+    const T = teams[me - 1];
+    if (act === "save" && !ball) { $("msg").textContent = "Pick whose ball counted first."; return; }
+    T.s[hole] = act === "save" ? draft : null; T.u[hole] = act === "save" ? ball : ""; T.v = Date.now();
+    remember(); publish();
+    if (act === "save") { const next = T.s.findIndex((x, i) => x == null && i > hole); loadHole(next < 0 ? hole : next); $("msg").textContent = "Hole saved."; }
+    else loadHole(hole);
+    renderBoard(); renderGrid();
+  }
+  if (act === "copy") {
+    const lines = teams.map(T => { const c = calc(T); return `${tname(T)} (${pname(T,"a")} / ${pname(T,"b")}): ${c.thru ? c.tot + " (" + fmtPar(c.toPar) + ") thru " + c.thru : "no score"} | ${T.s.map(x => x == null ? "-" : x).join(" ")}`; });
+    navigator.clipboard.writeText("Wilco Christmas Golf, The Florida Club\n" + lines.join("\n")).then(() => alertBox("Results copied."), () => alertBox("Copy failed on this phone."));
+  }
+});
+function alertBox(t){ const m = $("msg"); if (m && me) m.textContent = t; else { const p = document.createElement("p"); p.className = "note"; p.textContent = t; document.querySelector("main").prepend(p); setTimeout(() => p.remove(), 3000); } }
+
+// ---------- start ----------
+renderPick();
+if (me) { const T = teams[me - 1]; if (T.a && T.b) openCard(); }
+setLive(false, "Connecting");
+connect(); poll();
+if (pending) publish();
+}
+</script>
+</body>
+</html>
