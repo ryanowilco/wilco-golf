@@ -126,7 +126,7 @@ button.hdr{min-height:36px;padding:4px 10px;background:#000;color:#fff;border:1.
 <div id="banner" role="status" aria-live="polite"></div>
 <main>
  <section id="vPick">
-  <h2>Who are you?</h2>
+  <h2>Select your team</h2>
   <p class="note">Tap your team. Only your team's card can be changed from this phone. Everyone sees the leaderboard.</p>
   <div class="teams" id="teamBtns"></div>
   <button class="watchTile" data-act="watch"><b>Just watching</b><span>Show the leaderboard</span></button>
@@ -317,7 +317,7 @@ function show(v){ $("homeBtn").classList.toggle("hide", v === "vPick"); for (con
 function renderPick(){
   const html = teams.map((T, i) => {
     const ppl = esc(pname(T,"a")) + " &amp; " + esc(pname(T,"b"));
-    return `<button data-act="pick" data-t="${i+1}"><b>${esc(tname(T))}</b><span>${ppl}</span><span>${TEE[i]}</span></button>`;
+    return `<button data-act="pick" data-t="${i+1}"><b>${ppl}</b><span>${esc(tname(T))}</span><span>${TEE[i]}</span></button>`;
   }).join("");
   if ($("teamBtns").innerHTML !== html) $("teamBtns").innerHTML = html;
 }
