@@ -57,6 +57,14 @@ tr.me td{background:#fbe9e9;font-weight:bold}
 .note{font-size:13px;color:var(--muted)}
 .rules li{margin-bottom:4px}
 .hide{display:none}
+.lrow .th small{display:block;font-size:11px;color:var(--muted);font-weight:normal;white-space:nowrap}.lrow.lead .th small{color:#bbb}
+#final{border:3px solid var(--red);text-align:center;padding:16px 12px}
+#final .fh{font-size:13px;font-weight:bold;letter-spacing:.02em;color:var(--red)}
+#final .fw{font-size:30px;font-weight:bold;line-height:1.1;margin:6px 0 2px}
+#final .fp{font-size:15px;color:var(--muted);margin-bottom:10px}
+#final table{font-size:15px;margin:6px 0 10px}#final td,#final th{padding:5px 4px}
+#final .fc{text-align:left;font-size:14px;border-top:1px solid var(--line);padding-top:8px}
+#final .fc div{margin:3px 0}
 .lbh{display:flex;align-items:center;justify-content:space-between}.lbh h2{margin-bottom:4px}
 button.hdr{min-height:36px;padding:4px 10px;background:#000;color:#fff;border:1.5px solid #fff;font-size:14px;flex:none}
 .chal{border:2px solid var(--red)}
@@ -124,6 +132,7 @@ button.hdr{min-height:36px;padding:4px 10px;background:#000;color:#fff;border:1.
  </section>
 
  <section id="vCard" class="hide">
+  <div class="card hide" id="final" role="status"></div>
   <div class="lbh"><h2>Leaderboard</h2><button class="link" id="sndBtn" data-act="sound">Chime: On</button></div>
   <div class="card"><div id="board"></div></div>
 
@@ -276,7 +285,7 @@ function renderBoard(){
     if (!el) { el = document.createElement("div"); el.className = "lrow"; el.dataset.t = r.T.t; }
     el.classList.toggle("me", r.T.t === me); el.classList.toggle("lead", r.p === 1);
     el.innerHTML = `<span class="pos">${r.p ? (r.tie ? "T" : "") + r.p : ""}</span><span class="tm"><b>${esc(tname(r.T))}</b><small>${esc(pname(r.T,"a"))} / ${esc(pname(r.T,"b"))}</small></span>
-      <span>${r.c.thru || "–"}</span><span>${r.c.thru ? r.c.tot : "–"}</span><span class="tp ${r.c.toPar < 0 ? "under" : ""}">${fmtPar(r.c.toPar)}</span>`;
+      <span class="th">${r.c.thru === 18 ? "F" : r.c.thru || "–"}${r.c.thru && r.c.thru < 18 ? `<small>on ${onHole(r.T)}</small>` : ""}</span><span>${r.c.thru ? r.c.tot : "–"}</span><span class="tp ${r.c.toPar < 0 ? "under" : ""}">${fmtPar(r.c.toPar)}</span>`;
     box.appendChild(el);
     const old = prevPos[r.T.t];
     if (ready && old && r.p && r.p < old) { el.classList.remove("up"); void el.offsetWidth; el.classList.add("up"); }
@@ -383,6 +392,7 @@ function chalRows(c){
   return teams.filter(T => T.x[c.id]).map(T => ({T, e:T.x[c.id]})).sort((p, q) => c.low ? p.e.d - q.e.d : q.e.d - p.e.d);
 }
 const chalLead = {};
+function onHole(T){ let last = -1; T.s.forEach((x, i) => { if (x != null) last = i; }); return Math.min(18, last + 2); }
 function renderChal(){
   $("chal").innerHTML = CONTESTS.map(c => {
     const r = chalRows(c);
@@ -397,9 +407,27 @@ function renderChal(){
     chalLead[c.id] = key;
   }
 }
+let finalShown = false;
+function renderFinal(){
+  const box = $("final"), done = teams.every(T => T.s.every(x => x != null));
+  box.classList.toggle("hide", !done);
+  if (!done) { finalShown = false; return; }
+  const rows = rank(), win = rows.filter(r => r.p === 1), at = fmtPar(win[0].c.toPar);
+  const wn = win.map(r => tname(r.T)).join(" & ");
+  const chal = CONTESTS.map(c => { const r = chalRows(c)[0];
+    return `<div><b>${c.name}</b> (hole ${c.h}): ${r ? `${esc(pname(r.T, r.e.w))}, ${esc(tname(r.T))} · ${r.e.d} ${c.unit}` : "no entries"}</div>`; }).join("");
+  box.innerHTML = `<div class="fh">FINAL RESULTS</div>
+    <div class="fw">${esc(wn)}</div>
+    <div class="fp">${win.length > 1 ? "Tied for the win" : "Wins"} at ${at} · ${win.map(r => esc(pname(r.T,"a")) + " & " + esc(pname(r.T,"b"))).join(" / ")}</div>
+    <table><thead><tr><th>Pos</th><th class="l">Team</th><th>Score</th><th>To par</th></tr></thead><tbody>${rows.map(r =>
+      `<tr><td class="pos">${r.tie ? "T" : ""}${r.p}</td><td class="l">${esc(tname(r.T))}</td><td>${r.c.tot}</td><td class="${r.c.toPar < 0 ? "under" : ""}"><b>${fmtPar(r.c.toPar)}</b></td></tr>`).join("")}</tbody></table>
+    <div class="fc">${chal}</div>`;
+  if (ready && !finalShown) banner(`Final: ${wn} ${win.length > 1 ? "tie for the win" : "wins"} at ${at}`);
+  finalShown = true;
+}
 function render(){
   renderPick();
-  if (!$("vCard").classList.contains("hide")) { renderBoard(); renderGrid(); renderChal(); if (me) renderEntry(); }
+  if (!$("vCard").classList.contains("hide")) { renderBoard(); renderGrid(); renderChal(); renderFinal(); if (me) renderEntry(); }
 }
 
 function openCard(){
@@ -440,7 +468,7 @@ document.addEventListener("click", e => {
     remember(); publish();
     if (act === "save") { const next = T.s.findIndex((x, i) => x == null && i > hole); loadHole(next < 0 ? hole : next); say("✓ Hole " + (done + 1) + " saved: " + T.s[done], "ok"); }
     else { loadHole(hole); say("Hole " + (done + 1) + " cleared", "ok"); }
-    renderBoard(); renderGrid(); renderChal();
+    renderBoard(); renderGrid(); renderChal(); renderFinal();
   }
   if (act === "cWho") { cPick = b.dataset.w; renderContest(teams[me - 1]); }
   if (act === "cSave" || act === "cClear") {
@@ -463,7 +491,7 @@ soundLabel();
 renderPick();
 if (me) { const T = teams[me - 1]; if (T.n) openCard(); }
 setLive(false, "Connecting");
-connect(); poll().then(() => setTimeout(() => { renderChal(); ready = true; renderBoard(); }, 1500));
+connect(); poll().then(() => setTimeout(() => { renderChal(); finalShown = teams.every(T => T.s.every(x => x != null)); ready = true; renderBoard(); renderFinal(); }, 1500));
 if (pending) publish();
 }
 </script>
